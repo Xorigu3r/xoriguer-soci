@@ -1,6 +1,6 @@
 /* Xoriguer Soci — interfície. La lògica de llenguatge és a interpret.js. */
 'use strict';
-const VERSIO = '1.2.1';
+const VERSIO = '1.2.2';
 const T_ = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v) : s);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1018,7 +1018,9 @@ $('#b-desa-lloc').addEventListener('click', () => {
   desaLloc(nom, '').then(pintaLlocs);
 });
 $('#b-actualitza').addEventListener('click', () => {
-  if (natiu) S.actualitza().catch(() => {});
+  // app d'Android: la part web s'actualitza sense reinstal·lar i, si cal, demana l'APK nova (xoriguer-actualitza.js)
+  if (window.XActualitza?.natiu) window.XActualitza.comprova(true, (s) => { if (s) toast(s); });
+  else if (natiu) S.actualitza().catch(() => {});
   else window.open('https://xoriguer.dev/#soci', '_blank', 'noopener');
 });
 $('#b-assistent').addEventListener('click', () => S.obreAssistent().catch(() => toast(T_('Aquest mòbil no ho permet des d\'aquí: Ajustos → Aplicacions → Aplicacions predeterminades → Assistent digital.'))));
@@ -1063,6 +1065,7 @@ function rebutCompartit(text) {
   estatMic('');
   if (D.ajustos.llengua !== I18N.llengua) await desa(); else pinta();
   if (natiu) {
+    window.XActualitza?.inicia({ app: 'soci', versio: VERSIO });   // en obrir l'app i en tornar-hi al cap d'1 h
     revisaPermisos();
     S.addListener('canvi', async () => { await carrega(); pinta(); });
     S.addListener('escolta', () => escolta());

@@ -11,6 +11,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(SociPlugin.class); // abans de super.onCreate
+        registerPlugin(XoriguerActualitza.class);   // actualitzacions sense reinstal·lar
         super.onCreate(savedInstanceState);
         XoriguerObliga.comprova(this, "soci");
         mira(getIntent());
