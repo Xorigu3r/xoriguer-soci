@@ -54,7 +54,7 @@ import java.util.Locale;
  * Ús (MainActivity.onCreate, després de super.onCreate):  XoriguerObliga.comprova(this, "<app>");
  * A mà (botó «Busca actualitzacions»):                     XoriguerObliga.busca(activity, "<app>");
  * Manifest: INTERNET i REQUEST_INSTALL_PACKAGES.
- * Original: XoriguerAPKs/plantilla/XoriguerObliga.java (cat.xoriguer.soci = paquet de l'app). Integrar: integra_obliga.py
+ * Original: Xoriguer-Eines/comu/XoriguerObliga.java (cat.xoriguer.soci = paquet de l'app). Integrar: integra_obliga.py
  */
 public final class XoriguerObliga {
     private XoriguerObliga() { }
