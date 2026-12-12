@@ -491,7 +491,7 @@ function mostraResposta(ico, text, dit, id, llista) {
   el.innerHTML = `<div class="r-cap"><div class="r-ico">${ico}</div><div class="r-text"><div>${esc(text)}</div>
     ${dit ? `<div class="r-dit">«${esc(dit)}»</div>` : ''}</div></div>
     ${llista && llista.length ? '<ul class="entrades" style="margin-top:10px">' + llista.slice(0, 20).map(filaEntrada).join('') + '</ul>' : ''}
-    ${id ? `<div class="botons"><button data-edita="${id}">${T_('Corregeix')}</button><button class="discret" data-desfes>${T_('Desfés')}</button></div>` : ''}`;
+    ${id ? `<div class="botons"><button data-edita="${esc(id)}">${T_('Corregeix')}</button><button class="discret" data-desfes>${T_('Desfés')}</button></div>` : ''}`;
 }
 
 function desfes() {
@@ -567,9 +567,9 @@ function filaEntrada(e, opts = {}) {
   if (e.rep) subs.push('🔁 ' + esc(repText(e.rep)));
   if (e.on) subs.push('📍 ' + esc(e.on.t === 'sortir' ? T_('en sortir de {lloc}', { lloc: e.lloc }) : T_('en arribar a {lloc}', { lloc: e.lloc })) + (llocDesat(e.lloc) ? '' : ' ⚠️'));
   if (e.quan) subs.push(e.avis ? (e.insisteix ? '📣' : '🔔') + (e.abans ? ' ' + esc(abansText(e.abans).toLowerCase()) : '') : '🔕');
-  return `<li class="entrada${e.fet ? ' fet' : ''}" data-id="${e.id}">
-    <button class="check" data-fet="${e.id}" aria-label="${esc(T_('Fet'))}">${ICO_CHECK}</button>
-    <div class="cos" data-edita="${e.id}"><div class="tit">${esc(e.text || e.lloc || '…')}</div>
+  return `<li class="entrada${e.fet ? ' fet' : ''}" data-id="${esc(e.id)}">
+    <button class="check" data-fet="${esc(e.id)}" aria-label="${esc(T_('Fet'))}">${ICO_CHECK}</button>
+    <div class="cos" data-edita="${esc(e.id)}"><div class="tit">${esc(e.text || e.lloc || '…')}</div>
       ${subs.length ? `<div class="sub">${subs.join(' ')}</div>` : ''}
       ${items.length ? `<ul class="mini-items">${items.map((i) => `<li class="${i.fet ? 'fet' : ''}">${esc(i.t)}</li>`).join('')}</ul>` : ''}
     </div></li>`;
@@ -662,10 +662,10 @@ function pintaLlistes() {
       const items = e.items || [];
       if (items.length) {
         items.forEach((it, i) => {
-          h += `<li class="item${it.fet ? ' fet' : ''}"><button class="check" data-item="${e.id}:${i}">${ICO_CHECK}</button><span class="nom">${esc(it.t)}</span>${e.quan ? `<span class="quan">${esc(quanCurt(e))}</span>` : ''}</li>`;
+          h += `<li class="item${it.fet ? ' fet' : ''}"><button class="check" data-item="${esc(e.id)}:${i}">${ICO_CHECK}</button><span class="nom">${esc(it.t)}</span>${e.quan ? `<span class="quan">${esc(quanCurt(e))}</span>` : ''}</li>`;
         });
       } else {
-        h += `<li class="item"><button class="check" data-fet="${e.id}">${ICO_CHECK}</button><span class="nom" data-edita="${e.id}">${esc(e.text)}</span>${e.quan ? `<span class="quan">${esc(quanCurt(e))}</span>` : ''}</li>`;
+        h += `<li class="item"><button class="check" data-fet="${esc(e.id)}">${ICO_CHECK}</button><span class="nom" data-edita="${esc(e.id)}">${esc(e.text)}</span>${e.quan ? `<span class="quan">${esc(quanCurt(e))}</span>` : ''}</li>`;
       }
     }
     h += `</ul><form class="afegeix-item" data-lloc="${esc(nom)}"><input type="text" placeholder="${esc(T_('Afegeix…'))}"><button class="primari">+</button></form></div>`;
@@ -861,7 +861,7 @@ function pintaLlocs() {
   ul.innerHTML = D.llocs.length ? D.llocs.map((l) => {
     const n = D.entrades.filter((e) => !e.fet && e.lloc && I.plana(e.lloc) === I.plana(l.nom)).length;
     return `<li><span class="punt ok"></span><div><b>${esc(l.nom)}</b><small>${n > 1 ? esc(T_('{n} coses pendents', { n })) : n ? esc(T_('Una cosa pendent')) : esc(T_('Res pendent'))}</small></div>
-      <button class="discret petit" data-mapa="${l.id}" aria-label="${esc(T_('Mapa'))}">🗺️</button><button class="discret petit" data-treu-lloc="${l.id}" aria-label="${esc(T_('Oblida'))}">✕</button></li>`;
+      <button class="discret petit" data-mapa="${esc(l.id)}" aria-label="${esc(T_('Mapa'))}">🗺️</button><button class="discret petit" data-treu-lloc="${esc(l.id)}" aria-label="${esc(T_('Oblida'))}">✕</button></li>`;
   }).join('') : `<li class="buit">${esc(T_('Encara no has desat cap lloc. Quan siguis al Mercadona, digues «sóc al Mercadona».'))}</li>`;
 }
 /** Estat de «hey soci», ubicació «sempre», bombolla i pantalla completa */
