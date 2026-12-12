@@ -1,6 +1,6 @@
 /* Xoriguer Soci — interfície. La lògica de llenguatge és a interpret.js. */
 'use strict';
-const VERSIO = '1.2.2';
+const VERSIO = '1.2.3';
 const T_ = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v) : s);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
