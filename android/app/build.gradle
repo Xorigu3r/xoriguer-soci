@@ -7,7 +7,7 @@ android {
         applicationId "cat.xoriguer.soci"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 7
+        versionCode 8
         versionName "1.2.4"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         // Vosk i JNA porten llibreries natives: només les dels mòbils (ARM), que l'APK no passi de mida
@@ -36,8 +36,10 @@ android {
     buildTypes {
         release {
             signingConfig propsClau.exists() ? signingConfigs.xoriguer : signingConfigs.debug
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            // R8 (16/12/2026): treu el codi de les llibreries que no es fa servir i els recursos sobrers
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 }
